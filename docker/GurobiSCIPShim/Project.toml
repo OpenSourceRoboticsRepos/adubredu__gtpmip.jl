@@ -1,0 +1,14 @@
+# Drop-in stand-in for Gurobi.jl (same name + UUID) whose `Optimizer` is SCIP's.
+# gtpmip hard-codes `Model(Gurobi.Optimizer)`; with this package dev'ed into the environment
+# the paper's MIQP (binary fluents/actions, indicator constraints, quadratic objective) is
+# solved by the open-source SCIP 8 instead of Gurobi, which needs a license.
+name = "Gurobi"
+uuid = "2e9cd046-0924-5485-92f1-d5272153d98b"
+version = "0.11.99"
+
+[deps]
+SCIP = "82193955-e24f-5292-bf16-6f2c5261a85f"
+
+[compat]
+SCIP = "0.11"
+julia = "1.6"
