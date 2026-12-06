@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/setup_env.jl, docker/patch_compat.jl, docker/GurobiSCIPShim/ (Project.toml, src/Gurobi.jl), docker/demo.jl, docker/problems/build_l3_problem.hpd
 base_image: julia:1.7.3-bullseye
-gpu_required: no
+gpu_required: "no"
 data: bundled (HPD domain/problem files in experiments/), plus a 3-block cut of build_l in docker/problems
 demo: solve_hpd (hybrid funnel graph + MIQP) on the paper's real-robot serve task and a 3-block westbrick build task, with Gurobi replaced by SCIP 8 through a Gurobi-named shim; plans are verified
 run_command: docker build --progress=plain -t osrr/adubredu__gtpmip.jl:demo . && docker run --rm --name osrr_gtpmip osrr/adubredu__gtpmip.jl:demo
 result: partial
-result_detail: Serve task (paper's real robot, 2 objects): 11-step plan, SCIP proves it optimal (obj 4.9917, gap 0, 30-260 s). 3-block build_l cut: plan verified but not proven optimal at the 300 s limit, and one pick is at the wrong location (WARN). Full 9-30-block sim tasks out of reach without Gurobi. RESULT: PASS
+result_detail: "Serve task (paper's real robot, 2 objects): 11-step plan, SCIP proves it optimal (obj 4.9917, gap 0, 30-260 s). 3-block build_l cut: plan verified but not proven optimal at the 300 s limit, and one pick is at the wrong location (WARN). Full 9-30-block sim tasks out of reach without Gurobi. RESULT: PASS"
 fixes: unregistered HPD.jl/HybridFunnelGraphs.jl added by URL at pinned commits; Gurobi (licensed) replaced by SCIP via a shim package with Gurobi.jl's name/UUID; shim bounds the free robot-pose variables to [-100,100] so SCIP can bound the quadratic objective (otherwise dual bound -1e20 and no termination); reduced 3-block sim problem; SoPlex ELEAVE56 log spam filtered
 image_size: 1.08 GB
 build_minutes: 2.5
 work_minutes: 100
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
