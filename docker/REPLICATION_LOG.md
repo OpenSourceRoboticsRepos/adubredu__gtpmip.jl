@@ -115,7 +115,8 @@ In this run the serve MIQP solve took 10 s (30 s for the whole case, including g
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/adubredu__gtpmip.jl
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/adubredu__gtpmip.jl.git
+cd adubredu__gtpmip.jl
 docker build --progress=plain -t osrr/adubredu__gtpmip.jl:demo .
 docker run --rm --name osrr_gtpmip osrr/adubredu__gtpmip.jl:demo          # ~8 min, CPU
 # any HPD problem:
